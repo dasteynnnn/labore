@@ -1,6 +1,7 @@
 
 'use strict';
 
+const { save, update } = require('./usersSchema')
 const usersController = require('./usersController')
 
 const router = {
@@ -12,14 +13,9 @@ const router = {
             auth: true,
             handler: async (req, res, next) => {
                 try {
-                    await usersController.list(req, res, next).then(result => {
-                        console.log(`result : ${result}`)
-                        res.status(200).json(result);
-                    });
+                    await usersController.list(req, res, next)
                 } catch (error) {
-                    res.status(500).json({
-                        message: error.message
-                    });
+                    throw error
                 }
             }
         },
@@ -27,14 +23,12 @@ const router = {
             method: 'POST',
             path: '/register',
             auth: false,
+            validation: save,
             handler: async (req, res, next) => {
                 try {
-                    const result = await usersController.register(req, res, next);
-                    res.status(200).json(result);
+                    await usersController.register(req, res, next)
                 } catch (error) {
-                    res.status(500).json({
-                        message: error.message
-                    });
+                    throw error
                 }
             }
         },
@@ -42,14 +36,12 @@ const router = {
             method: 'PATCH',
             path: '/update',
             auth: true,
+            validation: update,
             handler: async (req, res, next) => {
                 try {
-                    const result = await usersController.update(req, res, next);
-                    res.status(200).json(result);
+                    await usersController.update(req, res, next);
                 } catch (error) {
-                    res.status(500).json({
-                        message: error.message
-                    });
+                    throw error
                 }
             }
         },
@@ -59,12 +51,9 @@ const router = {
             auth: true,
             handler: async (req, res, next) => {
                 try {
-                    const result = await usersController.delete(req, res, next);
-                    res.status(200).json(result);
+                    await usersController.delete(req, res, next);
                 } catch (error) {
-                    res.status(500).json({
-                        message: error.message
-                    });
+                    throw error
                 }
             }
         }

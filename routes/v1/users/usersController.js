@@ -17,7 +17,7 @@ module.exports = {
                 }
 
                 Logger('info', `[REQUEST][RFID:${req.RFID}][${APP}][${ENDPOINT}] response`, result.rows)
-                return ({
+                return res.status(200).json({
                     status: "Success",
                     data: result.rows
                 })
@@ -32,7 +32,7 @@ module.exports = {
         Logger('info', `[REQUEST][RFID:${req.RFID}][${APP}][${ENDPOINT}] body`, req.body)
 
         try {
-            const body = req.body
+            const body = req.validatedBody
 
             const timeStamp = usersServices.getTimeStamp()
 
@@ -67,13 +67,13 @@ module.exports = {
                 if (err) {
                     const errorMesssage = err.code == 23505 ? 'username already taken' : err.code == 23502 ? err.column + ' is required' : 'Registeration Failed'
                     Logger('error', `[REQUEST][RFID:${req.RFID}][${APP}][${ENDPOINT}] error`, errorMesssage)
-                    return res.status(400).json({ status: 'Failed', message: errorMesssage });
+                    return res.status(500).json({ status: 'Failed', error: { message: errorMesssage } });
                 }
 
                 Logger('info', `[REQUEST][RFID:${req.RFID}][${APP}][${ENDPOINT}] response`, "Register Successful")
-                return {
+                return res.status(200).json({
                     status: "Register Successful"
-                }
+                })
             })
         } catch (err) {
             Logger('error', `[REQUEST][RFID:${req.RFID}][${APP}][${ENDPOINT}] error`, e)

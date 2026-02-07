@@ -1,6 +1,7 @@
 const fs = require('fs')
 
 const auth = require('../services/auth')
+const validation = require('../services/validation')
 
 const loader = {
     init: (app) => {
@@ -27,13 +28,22 @@ const loader = {
     registerRoute: (app, router, basePath) => {
         try {
             router.endpoints.forEach(endpoint => {
-                const security = endpoint.auth ? 'PRIVATE' : 'PUBLIC'
+                const middlewares = []
+                let security = 'PUBLIC'
+                let _validation = ''
+
                 if (endpoint.auth) {
-                    app[endpoint.method.toLowerCase()](basePath + endpoint.path, auth.authenticateToken, endpoint.handler)
-                } else {
-                    app[endpoint.method.toLowerCase()](basePath + endpoint.path, endpoint.handler)
+                    security = 'SECURED'
+                    middlewares.push(auth.authenticateToken)
                 }
-                console.log(`[${security}] Endpoint created: [${endpoint.method}] ${basePath}${endpoint.path}`)
+                if (endpoint.validation) {
+                    _validation = '[SCHEMA-VALIDATION]'
+                    middlewares.push(validation.validate(basePath + endpoint.path, endpoint.validation))
+                }
+
+                app[endpoint.method.toLowerCase()](basePath + endpoint.path, ...middlewares, endpoint.handler)
+
+                console.log(`[${security}]${_validation} Endpoint created: [${endpoint.method}] ${basePath}${endpoint.path}`)
             })
         } catch (e) {
             console.log(e)
