@@ -1,5 +1,5 @@
 {
-  "name": "agmine",
+  "name": "labore",
   "version": "1.0.0",
   "description": "",
   "main": "app.js",
@@ -12,6 +12,9 @@
   "author": "Dustin Alanano",
   "license": "ISC",
   "dependencies": {
+    "@langchain/core": "^1.1.21",
+    "@langchain/ollama": "^1.2.2",
+    "@langchain/textsplitters": "^1.0.1",
     "argon2": "^0.44.0",
     "axios": "^1.13.4",
     "dotenv": "^17.2.3",
@@ -19,8 +22,12 @@
     "groq-sdk": "^0.37.0",
     "joi": "^18.0.2",
     "jsonwebtoken": "^9.0.3",
+    "langchain": "^0.0.208",
+    "multer": "^2.0.2",
     "node-cron": "^4.2.1",
+    "nodemon": "^3.1.11",
     "openai": "^6.17.0",
+    "pdf-parse": "^1.1.1",
     "pg": "^8.18.0",
     "winston": "^3.19.0"
   },

@@ -31,6 +31,7 @@ const loader = {
                 const middlewares = []
                 let security = 'PUBLIC'
                 let _validation = ''
+                let _upload = ''
 
                 if (endpoint.auth) {
                     security = 'SECURED'
@@ -39,6 +40,10 @@ const loader = {
                 if (endpoint.validation) {
                     _validation = '[SCHEMA-VALIDATION]'
                     middlewares.push(validation.validate(basePath + endpoint.path, endpoint.validation))
+                }
+                if(endpoint.upload) {
+                    _upload = '[UPLOAD]'
+                    middlewares.push(endpoint.upload.single('single'))
                 }
 
                 app[endpoint.method.toLowerCase()](basePath + endpoint.path, ...middlewares, endpoint.handler)

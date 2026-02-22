@@ -1,6 +1,20 @@
 'use strict';
 
 const aiController = require('./aiController')
+const multer = require('multer');
+
+const upload = multer({
+    storage: multer.diskStorage({
+        destination: (req, file, cb) => {
+            return cb(null, "data")
+        },
+        filename: (req, file, cb) => {
+            const fileExtension = file.originalname.split('.')[1]
+            const fileName = "sample." + fileExtension
+            return cb(null, fileName)
+        }
+    }),
+})
 
 const router = {
     basepath: '/ai',
@@ -32,6 +46,18 @@ const router = {
                     res.status(500).json({
                         message: error.message
                     });
+                }
+            }
+        },
+        {
+            method: 'POST',
+            path: '/rag',
+            auth: false,
+            handler: async (req, res, next) => {
+                try {
+                    await aiController.ragUpload(req, res, next);
+                } catch (error) {
+                    throw error
                 }
             }
         }
